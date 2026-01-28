@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Каталог Ямкумас</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #fdf6f0; margin: 0; padding: 0; }
+  header { background: #ffe6cc; padding: 20px; text-align: center; font-size: 24px; font-weight: bold; }
+  .container { padding: 20px; }
+  .category { margin-bottom: 30px; }
+  .category h2 { border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+  .products { display: flex; flex-wrap: wrap; gap: 20px; }
+  .product { background: #fff; border-radius: 8px; padding: 10px; width: 200px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+  .product img { width: 100%; border-radius: 8px; }
+  .product h3 { font-size: 16px; margin: 10px 0 5px; }
+  .product p { font-size: 14px; margin: 5px 0; }
+  .product select, .product input { width: 100%; margin: 5px 0; padding: 5px; }
+  .product button { background: #ff9933; color: #fff; border: none; padding: 10px; width: 100%; cursor: pointer; border-radius: 5px; font-weight: bold; }
+  #cart { position: fixed; top: 20px; right: 20px; background: #ffe6cc; padding: 15px; border-radius: 10px; width: 250px; max-height: 80vh; overflow-y: auto; }
+  #cart h3 { margin-top: 0; }
+  #cart button { background: #ff6600; margin-top: 10px; }
+</style>
+</head>
+<body>
+<header>Ямкумас — Бытовая химия</header>
+<div class="container">
+  <div class="category" id="cleaners">
+    <h2>Чистящие средства</h2>
+    <div class="products">
+      <div class="product">
+        <img src="https://via.placeholder.com/200x200.png?text=Чистящее+средство" alt="Чистящее средство">
+        <h3>Универсальное чистящее средство Fresh Home</h3>
+        <p>Эффективно удаляет загрязнения. Подходит для кухни и ванной.</p>
+        <select class="volume">
+          <option value="500 мл">500 мл</option>
+          <option value="1 л">1 л</option>
+          <option value="2 л">2 л</option>
+        </select>
+        <select class="scent">
+          <option value="Лимон">Лимон</option>
+          <option value="Свежесть">Свежесть</option>
+          <option value="Без запаха">Без запаха</option>
+        </select>
+        <input type="number" class="quantity" value="1" min="1">
+        <button onclick="addToCart(this)">Добавить в корзину</button>
+      </div>
+    </div>
+  </div>
+</div><div id="cart">
+  <h3>Корзина</h3>
+  <div id="cart-items"></div>
+  <button onclick="checkout()">Оформить заказ в Messenger</button>
+</div><script>
+let cart = [];
+function addToCart(button) {
+  const product = button.parentElement;
+  const name = product.querySelector('h3').innerText;
+  const volume = product.querySelector('.volume').value;
+  const scent = product.querySelector('.scent').value;
+  const quantity = product.querySelector('.quantity').value;
+  cart.push({ name, volume, scent, quantity });
+  renderCart();
+}
+
+function renderCart() {
+  const cartItems = document.getElementById('cart-items');
+  cartItems.innerHTML = '';
+  cart.forEach((item, index) => {
+    const div = document.createElement('div');
+    div.innerHTML = `
+      <b>${item.name}</b><br>
+      Объём: ${item.volume}<br>
+      Аромат: ${item.scent}<br>
+      Количество: ${item.quantity} шт
+      <hr>`;
+    cartItems.appendChild(div);
+  });
+}
+
+function checkout() {
+  if(cart.length === 0) { alert('Корзина пуста!'); return; }
+  let message = 'Здравствуйте!%0A%0AХочу заказать:%0A';
+  cart.forEach(item => {
+    message += `%0A• ${item.name}%0A  Объём: ${item.volume}%0A  Аромат: ${item.scent}%0A  Количество: ${item.quantity} шт%0A`;
+  });
+  window.open(`https://m.me/Ямкумас?ref=${message}`, '_blank');
+}
+</script></body>
+</html>
